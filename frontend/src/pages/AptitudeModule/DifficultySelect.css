@@ -1,0 +1,87 @@
+.difficulty-container {
+  text-align: center;
+  color: #fff;
+  padding: 3rem 1rem;
+  background: radial-gradient(circle at top, #0d0d20, #050510);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+.difficulty-title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00f5ff, #ff00c8, #ffaa00);
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow {
+  from { text-shadow: 0 0 10px #7f5af0; }
+  to { text-shadow: 0 0 25px #00f5ff; }
+}
+
+.difficulty-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-top: 4rem;
+}
+
+.difficulty-card {
+  background: rgba(20, 20, 40, 0.85);
+  border-radius: 18px;
+  padding: 2rem;
+  width: 220px;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border: 2px solid transparent;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  position: relative;
+  animation: fadeUp 0.8s ease forwards;
+  transform: translateY(20px);
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.difficulty-card:hover {
+  transform: translateY(-10px) scale(1.05);
+}
+
+.difficulty-card.easy:hover {
+  border-color: #00ff99;
+  box-shadow: 0 0 25px #00ff99, inset 0 0 40px #00ff99;
+}
+
+.difficulty-card.medium:hover {
+  border-color: #ffaa00;
+  box-shadow: 0 0 25px #ffaa00, inset 0 0 40px #ffaa00;
+}
+
+.difficulty-card.hard:hover {
+  border-color: #ff3366;
+  box-shadow: 0 0 25px #ff3366, inset 0 0 40px #ff3366;
+}
+
+.difficulty-card span {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 1rem;
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.difficulty-card h2 {
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}

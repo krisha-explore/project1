@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import Confetti from 'react-confetti';
+
 
 const ResultPage = () => {
   const navigate = useNavigate();
@@ -26,6 +28,7 @@ const ResultPage = () => {
 
   return (
     <div className="container mx-auto px-4 py-8">
+      {result.passed && <Confetti width={window.innerWidth} height={window.innerHeight} />}
       <div className="max-w-2xl mx-auto bg-white p-8 rounded-2xl shadow-lg">
         <div className="text-center">
           <div className="mb-6">

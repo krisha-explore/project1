@@ -20,6 +20,25 @@ const progressSchema = new mongoose.Schema({
         type: Number,
         default: 1 // Level 1 is unlocked by default
     },
+    unlockedLevels: {
+        type: [Number],
+        default: [1],
+        set: function(levels) {
+            // Always ensure level 1 is included
+            if (!levels.includes(1)) {
+                levels.push(1);
+            }
+            return levels;
+        }
+    },
+    completedLevels: {
+        type: [Number],
+        default: []
+    },
+    isAllLevelsCompleted: {
+        type: Boolean,
+        default: false
+    },
     scores: [{
         level: Number,
         score: Number,
@@ -27,12 +46,23 @@ const progressSchema = new mongoose.Schema({
             type: Date,
             default: Date.now
         }
-    }]
+    }],
+    seenQuestions: {
+        type: Map,
+        of: [mongoose.Schema.Types.ObjectId], // Store arrays of question IDs per level
+        default: new Map()
+    },
+    attemptsCount: {
+        type: Number,
+        default: 1  // Track how many times user has gone through all levels
+    }
 }, {
     timestamps: true
 });
 
-// Compound index to ensure unique progress tracking per user per category/difficulty
+// Ensure only one progress document per user/category/difficulty combination
 progressSchema.index({ userId: 1, category: 1, difficulty: 1 }, { unique: true });
 
-module.exports = mongoose.model('UserProgress', progressSchema);
+const UserProgress = mongoose.model('UserProgress', progressSchema);
+
+module.exports = UserProgress;

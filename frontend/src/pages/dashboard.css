@@ -1,4 +1,4 @@
-/* Background animated gradient */
+/* 
 .dashboard-bg {
   background: linear-gradient(-45deg, #1f1c2c, #2d2b4e, #928dab, #1f1c2c);
   background-size: 400% 400%;
@@ -11,7 +11,7 @@
   100% { background-position: 0% 50%; }
 }
 
-/* Go button style */
+
 .go-btn {
   width: 120px;
   height: 120px;
@@ -31,7 +31,7 @@
   transform: scale(1.1) rotateY(180deg);
 }
 
-/* Orbit System */
+
 .orbit-container {
   position: relative;
   width: 400px;
@@ -48,10 +48,10 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  transform-origin: -150px; /* circle radius */
+  transform-origin: -150px; 
   width: 120px;
   height: 120px;
-  border-radius: 20px; /* square card with rounded corners */
+  border-radius: 20px;
   background: #2d2b4e;
   color: #fff;
   display: flex;
@@ -62,7 +62,230 @@
   text-align: center;
 }
 
-/* 3 rounds evenly spaced on orbit */
 .item-0 { transform: rotate(0deg) translateX(150px); }
 .item-1 { transform: rotate(120deg) translateX(150px); }
-.item-2 { transform: rotate(240deg) translateX(150px); }
+.item-2 { transform: rotate(240deg) translateX(150px); } */
+
+
+
+/* 🌌 Animated background */
+.dashboard-bg {
+  background: linear-gradient(120deg, #1f1c2c, #2d2b4e, #928dab, #1f1c2c);
+  background-size: 400% 400%;
+  animation: gradientMove 18s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 🌠 Glass Navigation Bar */
+.navbar-glass {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2.5rem;
+}
+
+.navbar-glass .logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #9c7eff, #00f5ff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.navbar-glass ul {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.navbar-glass ul li {
+  cursor: pointer;
+  color: #d6d6f5;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.navbar-glass ul li:hover {
+  color: #00f5ff;
+  transform: scale(1.05);
+}
+
+/* 🪩 Round Cards */
+.round-card {
+  background: rgba(30, 28, 50, 0.8);
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.08);
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.4s ease;
+  transform: perspective(1000px) rotateY(0deg);
+}
+
+.round-card:hover {
+  transform: perspective(1000px) rotateY(8deg) scale(1.05);
+  box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+
+
+/* 🌌 Elegant Button Matching Background */
+.round-card button {
+  background: linear-gradient(135deg, #3b2f60, #6e62b6);
+  color: #f4f4ff;
+  font-weight: 600;
+  padding: 0.8rem 2rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(128, 90, 213, 0.3);
+  transition: all 0.35s ease;
+}
+
+/* ✨ Soft glow on hover */
+.round-card button:hover {
+  background: linear-gradient(135deg, #5b4fa0, #8e82e7);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 20px rgba(140, 120, 255, 0.6), 0 0 35px rgba(100, 80, 255, 0.3);
+}
+
+/* 🩵 Pressed feel */
+.round-card button:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 10px rgba(120, 100, 255, 0.4);
+}
+
+/* 🌈 Optional shimmer line across button */
+.round-card button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.8s ease;
+}
+
+.round-card button:hover::before {
+  left: 130%;
+}
+
+
+
+
+
+
+
+
+/* ✨ Welcome text */
+.welcome-text {
+  font-size: 1rem;
+  color: #bcbce3;
+  position: absolute;
+  top: 1rem;
+  right: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.4rem 1rem;
+  border-radius: 10px;
+}
+
+
+/* 🌠 Elegant "Go" Button Matching Dashboard Theme */
+.go-btn {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #3b2f60, #6e62b6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #f5f3ff;
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(220, 200, 255, 0.6);
+  box-shadow: 0 0 20px rgba(128, 90, 213, 0.4),
+              0 0 50px rgba(110, 98, 182, 0.3);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  animation: goPulse 2.8s ease-in-out infinite;
+}
+
+/* ✨ Soft breathing glow animation */
+@keyframes goPulse {
+  0%, 100% {
+    box-shadow: 0 0 25px rgba(128, 90, 213, 0.5),
+                0 0 60px rgba(110, 98, 182, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(150, 130, 255, 0.8),
+                0 0 80px rgba(180, 160, 255, 0.4);
+    transform: scale(1.08);
+  }
+}
+
+/* 🌈 Gentle hover highlight */
+.go-btn:hover {
+  background: radial-gradient(circle at 70% 70%, #5b4fa0, #8e82e7);
+  transform: scale(1.1);
+  box-shadow: 0 0 35px rgba(140, 120, 255, 0.7),
+              0 0 90px rgba(180, 160, 255, 0.5);
+}
+
+/* 💥 Click effect */
+.go-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 0 20px rgba(110, 98, 182, 0.4);
+}
+
+/* 💫 Subtle inner shimmer sweep */
+.go-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.8s ease;
+}
+
+.go-btn:hover::before {
+  left: 130%;
+}

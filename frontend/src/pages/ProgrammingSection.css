@@ -1,0 +1,239 @@
+/* .programming-section {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+  background-color: #0e0e0e;
+  color: white;
+  height: 100vh; 
+  box-sizing: border-box;
+}
+
+
+.left, .right {
+  flex: 1;
+  border-radius: 10px;
+  position: relative;
+  height: 100%;
+}
+
+.left {
+  background-color: #000;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.left .code {
+  flex-grow: 1;
+  background-color: #0c0c0c;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+
+.review {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  background: #928DAB;
+  color: black;
+  text-align: center;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.review:hover {
+  background: #7e7898;
+}
+
+
+.right {
+  background-color: #1a1a1a;
+  padding: 20px;
+  overflow-y: auto;
+  font-size: 1rem;
+  border-radius: 10px;
+  line-height: 1.6;
+} */
+
+
+/* 🌌 Root Layout */
+.programming-section {
+  display: flex;
+  flex-direction: row;
+  gap: 22px;
+  padding: 24px;
+  background: radial-gradient(circle at top left, #10111a 0%, #0a0a10 70%);
+  color: #eaeaea;
+  height: 100vh;
+  box-sizing: border-box;
+  font-family: "Fira Code", monospace;
+}
+
+/* 🟪 Card Panels */
+.left,
+.right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: rgba(26, 28, 40, 0.95);
+  border: 1px solid rgba(150, 90, 255, 0.12);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 0 20px rgba(155, 90, 255, 0.15);
+  backdrop-filter: blur(8px);
+  transition: 0.3s ease;
+}
+
+.left:hover,
+.right:hover {
+  box-shadow: 0 0 35px rgba(160, 90, 255, 0.25);
+  transform: scale(1.01);
+}
+
+/* 🌈 Header */
+.left h2 {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #b48cff;
+  letter-spacing: 0.6px;
+  margin-bottom: 15px;
+  text-shadow: 0 0 10px rgba(180, 120, 255, 0.3);
+}
+
+/* 🎯 Difficulty Tabs (Segmented Glowing Buttons) */
+.difficulty-tabs {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  padding: 10px 0;
+  background: rgba(40, 40, 55, 0.4);
+  border-radius: 12px;
+  box-shadow: inset 0 0 10px rgba(90, 90, 120, 0.2);
+}
+
+.difficulty-tabs button {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #c9c9c9;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.3px;
+}
+
+.difficulty-tabs button:hover {
+  color: white;
+  background: rgba(120, 100, 255, 0.1);
+}
+
+.difficulty-tabs button.active {
+  background: linear-gradient(135deg, #8c5cff, #b44eff);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(155, 92, 243, 0.45);
+  border-color: rgba(200, 160, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+/* 🎛️ Dropdowns */
+select {
+  width: 100%;
+  background: rgba(45, 45, 65, 0.9);
+  border: 1px solid rgba(140, 110, 200, 0.3);
+  color: #ddd;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+select:hover {
+  border-color: #b88aff;
+}
+
+select:focus {
+  outline: none;
+  box-shadow: 0 0 10px rgba(155, 92, 243, 0.4);
+  border-color: #a874ff;
+}
+
+/* 🧠 Code Editor */
+.left .code {
+  flex-grow: 1;
+  background: #11131a;
+  border-radius: 10px;
+  margin-top: 10px;
+  border: 1px solid rgba(130, 100, 200, 0.25);
+  box-shadow: inset 0 0 12px rgba(100, 80, 180, 0.15);
+  overflow: hidden;
+}
+
+/* 🤖 Review Button */
+.review {
+  margin-top: 18px;
+  background: linear-gradient(90deg, #8b5cf6, #a855f7);
+  color: white;
+  font-weight: 600;
+  padding: 12px 0;
+  text-align: center;
+  border-radius: 10px;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+  transition: 0.3s;
+  box-shadow: 0 0 15px rgba(165, 100, 255, 0.4);
+}
+
+.review:hover {
+  background: linear-gradient(90deg, #9d6fff, #c168ff);
+  box-shadow: 0 0 25px rgba(200, 130, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+/* 🧾 Right Side - AI Review */
+.right h2 {
+  color: #e0b3ff;
+  font-weight: 700;
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px rgba(170, 90, 255, 0.3);
+}
+
+.right {
+  overflow-y: auto;
+  font-size: 1rem;
+  color: #d6d6d6;
+  line-height: 1.6;
+}
+
+/* ✨ Scrollbar */
+.right::-webkit-scrollbar {
+  width: 8px;
+}
+.right::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b07cff, #8f5fff);
+  border-radius: 5px;
+}
+
+/* 🌐 Responsive */
+@media (max-width: 768px) {
+  .programming-section {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .difficulty-tabs {
+    margin-bottom: 15px;
+  }
+
+  .review {
+    margin-top: 15px;
+  }
+}

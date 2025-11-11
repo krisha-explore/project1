@@ -1,0 +1,277 @@
+/* 2 nd krke levelselect.jsx me hai uska css hai. */
+/* .level-container {
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(circle at top, #0e0e25, #050512);
+  min-height: 100vh;
+  padding: 3rem 2rem;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Poppins', sans-serif;
+}
+
+.level-title {
+  font-size: 2.4rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00f5ff, #ff00c8, #ffaa00);
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: glowText 3s ease-in-out infinite alternate;
+}
+
+@keyframes glowText {
+  from { text-shadow: 0 0 10px #7f5af0; }
+  to { text-shadow: 0 0 25px #00f5ff; }
+}
+
+.progress-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  height: 12px;
+  background: #1f1f3a;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00f5ff, #7f5af0, #ff00c8);
+  transition: width 1s ease;
+}
+
+.level-map {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-top: 4rem;
+}
+
+.level-node {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(30, 30, 60, 0.8);
+  border: 3px solid #333;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.4s ease;
+  position: relative;
+  cursor: pointer;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+}
+
+.level-node.unlocked {
+  border-color: #00f5ff;
+  box-shadow: 0 0 25px #00f5ff, inset 0 0 30px #00f5ff;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.level-node.locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: #444;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 25px #00f5ff; }
+  50% { transform: scale(1.1); box-shadow: 0 0 40px #7f5af0; }
+}
+
+.level-node .level-number {
+  font-size: 1.3rem;
+}
+
+.level-node .status {
+  font-size: 1.1rem;
+  margin-top: 0.3rem;
+  color: gold;
+}
+
+
+.level-node.next {
+  border-color: #ffaa00;
+  box-shadow: 0 0 25px #ffaa00, inset 0 0 20px rgba(255, 170, 0, 0.4);
+  animation: pulseNext 2s ease-in-out infinite;
+  cursor: pointer;
+}
+
+@keyframes pulseNext {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 25px #ffaa00;
+  }
+  50% {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px #ffcc66;
+  }
+}
+
+.hidden-level {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: rgba(50, 50, 70, 0.2);
+  border: 2px dashed rgba(100, 100, 130, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: rgba(200, 200, 255, 0.2);
+  font-size: 1.5rem;
+  filter: blur(2px);
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+.hidden-level:hover {
+  filter: blur(3px);
+} */
+
+
+.level-container {
+  text-align: center;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #0d0d1a, #050510);
+  color: white;
+  padding-top: 4rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.level-title {
+  font-size: 2.8rem;
+  font-weight: bold;
+  margin-bottom: 4rem;
+  background: linear-gradient(90deg, #00f5ff, #ff00c8);
+  -webkit-background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 20px rgba(127, 90, 240, 0.6);
+  animation: titlePulse 3s infinite alternate;
+}
+
+@keyframes titlePulse {
+  from {
+    text-shadow: 0 0 15px #00f5ff;
+  }
+  to {
+    text-shadow: 0 0 35px #ff00c8;
+  }
+}
+
+.level-showcase {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+}
+
+.active-level-card {
+  background: linear-gradient(145deg, #14142b, #1f1f3a);
+  border-radius: 25px;
+  width: 280px;
+  height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 3px solid #00f5ff;
+  box-shadow: 0 0 60px #00f5ff;
+  transform: scale(0.9);
+  transition: all 0.8s ease-in-out;
+  animation: zoomIn 1s ease forwards;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(0) rotateY(90deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+.active-level-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 90px #7f5af0, 0 0 50px #00f5ff inset;
+}
+
+.level-badge {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #00f5ff;
+  text-shadow: 0 0 15px #00f5ff;
+}
+
+.level-icon {
+  font-size: 4rem;
+  margin: 1.5rem 0;
+}
+
+.start-btn {
+  margin-top: 1.5rem;
+  background: linear-gradient(90deg, #00f5ff, #ff00c8);
+  color: white;
+  padding: 0.9rem 2.5rem;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 25px rgba(0, 245, 255, 0.6);
+  transition: all 0.3s ease;
+}
+
+.start-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 45px #ff00c8;
+}
+
+.next-level-hint {
+  margin-top: 3rem;
+}
+
+.next-btn {
+  background: transparent;
+  border: 2px solid #ffaa00;
+  color: #ffaa00;
+  padding: 0.6rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.next-btn:hover {
+  background: #ffaa00;
+  color: black;
+  box-shadow: 0 0 20px #ffaa00;
+}
+
+.loader-screen {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: #0a0a18;
+}
+
+.spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #00f5ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

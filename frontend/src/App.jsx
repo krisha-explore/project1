@@ -14,6 +14,8 @@ import LevelSelect from './pages/AptitudeModule/LevelSelect'
 import QuizPage from './pages/AptitudeModule/QuizPage'
 import ResultPage from './pages/AptitudeModule/ResultPage'
 import ProtectedRoute from './components/ProtectedRoute'
+import ProgrammingSection from './pages/ProgrammingSection'
+import HrRound from './pages/HrRound'
 
 
 
@@ -36,6 +38,22 @@ function App() {
             <Route path="/aptitude/levels/:category/:difficulty" element={<ProtectedRoute><LevelSelect /></ProtectedRoute>} />
             <Route path="/aptitude/quiz/:category/:difficulty/:level" element={<ProtectedRoute><QuizPage /></ProtectedRoute>} />
             <Route path="/aptitude/result" element={<ProtectedRoute><ResultPage /></ProtectedRoute>} />
+             <Route
+          path="/programmingsection"
+          element={
+            <ProtectedRoute>
+              <ProgrammingSection />
+            </ProtectedRoute>
+          }
+        />
+          <Route
+          path="/hrround"
+          element={
+            <ProtectedRoute>
+              <HrRound />
+            </ProtectedRoute>
+          }
+        />
             
             <Route path="*" element={<Error/>}/>
           </Routes>

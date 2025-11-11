@@ -188,14 +188,153 @@ const questions = [
 
 async function seed() {
   try {
+    // Ensure we connect to the intended database (fallback to local `project1` if MONGO_URI not set)
+    process.env.MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/project1';
     await connectdb();
     console.log('Connected to database');
 
-    await Question.deleteMany({});
-    console.log('Cleared existing questions');
+    // We will NOT delete Level 1 questions. Instead, expand Level 1 templates into Levels 2..10
+    const LEVEL_START = 2;
+    const LEVEL_END = 10;
 
-  const result = await Question.insertMany(questions);
-  console.log(`Added ${result.length} questions`);
+    // Use only the templates that are level 1 in our in-memory list
+    const templates = questions.filter(q => Number(q.level) === 1);
+
+    // Helper: create a level-variant of a template so the questionText/options differ naturally
+    function rotateRight(arr, shift) {
+      const n = arr.length;
+      shift = ((shift % n) + n) % n;
+      return arr.slice(-shift).concat(arr.slice(0, -shift));
+    }
+
+    function parseNumberParts(str) {
+      // returns {num: Number, prefix: string, suffix: string} or null if no number
+      const m = str.match(/([-+]?[0-9]*\.?[0-9]+)/);
+      if (!m) return null;
+      const num = Number(m[0]);
+      const idx = m.index;
+      const prefix = str.slice(0, idx);
+      const suffix = str.slice(idx + m[0].length);
+      return { num, prefix, suffix };
+    }
+
+    function makeVariant(tmpl, lvl, tmplIndex) {
+      const baseOptions = Array.isArray(tmpl.options) ? tmpl.options.slice() : [];
+      const baseCorrect = tmpl.correctAnswer;
+      const isNumericOptions = baseOptions.length > 0 && baseOptions.every(opt => /[0-9]/.test(String(opt)));
+
+      let newOptions = baseOptions.map(o => String(o));
+      let newCorrect = String(baseCorrect);
+      let qtext = String(tmpl.questionText);
+
+      if (isNumericOptions) {
+        // shift numeric options by a small delta that depends on level and template index
+        const delta = (tmplIndex % 3) + 1; // 1..3
+        newOptions = newOptions.map((opt, i) => {
+          const parts = parseNumberParts(opt);
+          if (!parts) return opt;
+          const newNum = Math.round((parts.num + (lvl - 1) * delta) * 100) / 100;
+          return `${parts.prefix}${newNum}${parts.suffix}`;
+        });
+
+        // update question text numbers (if any) in a simple deterministic way
+        qtext = qtext.replace(/([-+]?[0-9]*\.?[0-9]+)/g, (m, _p, offset, s) => {
+          const num = Number(m);
+          const add = ((tmplIndex % 2) + 1) * (lvl - 1);
+          return String(num + add);
+        });
+
+        // correct answer transformation
+        const correctParts = parseNumberParts(baseCorrect);
+        if (correctParts) {
+          const newNum = Math.round((correctParts.num + (lvl - 1) * ((tmplIndex % 3) + 1)) * 100) / 100;
+          newCorrect = `${correctParts.prefix}${newNum}${correctParts.suffix}`;
+        } else {
+          // fallback: try to find by matching original in baseOptions -> map to newOptions
+          const idx = baseOptions.indexOf(baseCorrect);
+          if (idx >= 0) newCorrect = newOptions[idx];
+        }
+      } else {
+        // text options: rotate them so choices change; also rephrase question
+        const shift = lvl % (newOptions.length || 1);
+        if (newOptions.length > 1) newOptions = rotateRight(newOptions, shift);
+
+        const origIdx = baseOptions.indexOf(baseCorrect);
+        if (origIdx >= 0) {
+          const newIdx = (origIdx + shift) % newOptions.length;
+          newCorrect = newOptions[newIdx];
+        } else {
+          // if correct not found (edge), keep original correct
+          newCorrect = baseCorrect;
+        }
+
+        // rephrase questionText slightly to sound natural across levels
+        const phrasingVariants = [
+          'Which of the following is',
+          'Select the',
+          'Which one is',
+          'Identify the',
+          'Choose the'
+        ];
+        const phr = phrasingVariants[(lvl + tmplIndex) % phrasingVariants.length];
+
+        // If question starts with "Which is" or "Select" etc, replace start
+        qtext = qtext.replace(/^\s*(Which|Select|Choose|Identify)\b[\s\S]*?\?$/i, match => match);
+        // prepend phrasing when it makes sense
+        if (/^Which\b/i.test(qtext)) {
+          qtext = qtext.replace(/^Which\b/i, phr);
+        } else if (/^Select\b|^Choose\b|^Identify\b/i.test(qtext) === false) {
+          qtext = `${phr} ${qtext}`;
+        }
+      }
+
+      // Ensure uniqueness by appending level marker (keeps it readable)
+      if (!/Level\s*\d+/i.test(qtext)) qtext = `${qtext} (Level ${lvl})`;
+
+      return {
+        questionText: qtext,
+        options: newOptions,
+        correctAnswer: newCorrect,
+        category: tmpl.category,
+        difficulty: tmpl.difficulty,
+        level: lvl
+      };
+    }
+
+    const toInsert = [];
+    for (let t = 0; t < templates.length; t++) {
+      const tmpl = templates[t];
+      for (let lvl = LEVEL_START; lvl <= LEVEL_END; lvl++) {
+        const newQ = makeVariant(tmpl, lvl, t);
+        // Only insert if an identical question doesn't already exist
+        // Use questionText + category + difficulty + level as uniqueness
+        // (options differences will also make them distinct)
+        // Check existence
+        // eslint-disable-next-line no-await-in-loop
+        const exists = await Question.exists({
+          questionText: newQ.questionText,
+          category: newQ.category,
+          difficulty: newQ.difficulty,
+          level: newQ.level
+        });
+        if (!exists) toInsert.push(newQ);
+      }
+    }
+
+    let inserted = 0;
+    if (toInsert.length > 0) {
+      const res = await Question.insertMany(toInsert, { ordered: false });
+      inserted = Array.isArray(res) ? res.length : 0;
+    }
+
+    const total = await Question.countDocuments();
+    console.log(`✨ Successfully generated unique questions for Levels ${LEVEL_START}–${LEVEL_END} (Inserted ${inserted} questions).`);
+    console.log(`📊 Total questions in DB now: ${total}`);
+    if (total === 1500) {
+      console.log('🎉 Goal reached: 1500 total unique questions present.');
+    } else {
+      console.log('ℹ️ Note: expected 1500 total questions (5 categories × 3 difficulties × 10 levels × 10 questions).');
+    }
     process.exit(0);
   } catch (error) {
     console.error('Error:', error);
