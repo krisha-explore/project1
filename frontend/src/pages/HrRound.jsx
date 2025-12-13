@@ -1054,7 +1054,7 @@ const calculateAccuracy = () => {
   setLoadingFeedbackId(q.id);
 
   try {
-    const res = await axios.post("/ai/hr-single-feedback", {
+    const res = await axios.post(`${import.meta.env.VITE_API_URL}/ai/hr-single-feedback`, {
       question: q.question,
       userAnswer,
       sampleAnswer: q.sampleAnswer,
