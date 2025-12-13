@@ -17,13 +17,33 @@ const errormiddleware = require("./middlewares/error-middleware")
 
 
 
-const coreOptions={
-  origin:"http://localhost:5173",
-  methods:"GET , POST , PUT , DELETE, PATCH ,HEAD",
-  credentials:true
-}
+// const coreOptions={
+//   origin:"http://careerprep.vercel.app",
+//   methods:"GET , POST , PUT , DELETE, PATCH ,HEAD",
+//   credentials:true
+// }
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:3000",
+  "https://careerprep.vercel.app"
+];
 
-app.use(cors(coreOptions))
+app.use(cors({
+  origin: function (origin, callback) {
+    if (!origin) return callback(null, true); // Postman / server-to-server
+
+    if (allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("CORS not allowed"));
+    }
+  },
+  methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "HEAD"],
+  credentials: true
+}));
+
+
+// app.use(cors(coreOptions))
 app.use(bodyParser.json());
 // default
 app.get('/', (req,res) => res.send('Career Portal API'));
