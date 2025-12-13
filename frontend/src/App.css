@@ -50,3 +50,22 @@ main.right{
     font-size:1.5rem;
     overflow: auto;
 } */
+
+/* Optional: make toasts match your dark-glass style */
+.react-hot-toast {
+  font-family: 'Poppins', sans-serif;
+}
+
+.react-hot-toast-success {
+  background: linear-gradient(to right, #34d399, #10b981);
+  color: white;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.5);
+}
+
+.react-hot-toast-error {
+  background: linear-gradient(to right, #f43f5e, #ec4899);
+  color: white;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+}

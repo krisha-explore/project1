@@ -119,13 +119,28 @@ IMPORTANT: Return only valid JSON. Make the feedback warm, human-like, and inclu
 
 Be concise, professional, and encouraging in tone.`;
 
+    // const result = await aiservice(prompt);
+    // try {
+    //   const parsed = JSON.parse(result);
+    //   return res.json(parsed);
+    // } catch (e) {
+    //   return res.json({ raw: result });
+    // }
+
     const result = await aiservice(prompt);
-    try {
-      const parsed = JSON.parse(result);
-      return res.json(parsed);
-    } catch (e) {
-      return res.json({ raw: result });
-    }
+
+try {
+  const trimmed = result.trim();
+  const jsonStart = trimmed.indexOf("{");
+  const jsonEnd = trimmed.lastIndexOf("}") + 1;
+  const jsonText = trimmed.slice(jsonStart, jsonEnd);
+  const parsed = JSON.parse(jsonText);
+  return res.json(parsed);
+} catch (e) {
+  console.error("❌ JSON parse error. Returning raw:", e.message);
+  return res.json({ raw: result });
+}
+
   } catch (error) {
     console.error('HR Single Feedback Error:', error);
     return res.status(500).json({ error: 'Failed to generate HR single feedback' });

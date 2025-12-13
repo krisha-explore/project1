@@ -271,6 +271,53 @@ const LevelSelect = () => {
           </button>
         </div>
       </div>
+      {/* Unlocked Levels Section */}
+{progress.unlockedLevels.length > 1 && (
+  <div className="all-levels-container">
+    <h2 className="all-levels-title">Your Unlocked Levels</h2>
+
+    {/* <div className="levels-grid">
+      {progress.unlockedLevels.map((lvl) => {
+        const isCurrent = lvl === currentLevel;
+
+        return (
+          <div
+            key={lvl}
+            className={`level-box ${isCurrent ? "current" : "unlocked"}`}
+            onClick={() =>
+              isCurrent
+                ? navigate(`/aptitude/quiz/${category}/${difficulty}/${lvl}`)
+                : navigate(`/aptitude/quiz/${category}/${difficulty}/${lvl}`)
+            }
+          >
+            L{lvl}
+          </div>
+        );
+      })}
+    </div> */}
+    <div className="levels-grid">
+  {[...progress.unlockedLevels]
+    .sort((a, b) => a - b)  // 🔥 Sort ascending: 1,2,3,4,5...
+    .map((lvl) => {
+      const isCurrent = lvl === currentLevel;
+
+      return (
+        <div
+          key={lvl}
+          className={`level-box ${isCurrent ? "current" : "unlocked"}`}
+          onClick={() =>
+            navigate(`/aptitude/quiz/${category}/${difficulty}/${lvl}`)
+          }
+        >
+          L{lvl}
+        </div>
+      );
+    })}
+</div>
+
+  </div>
+)}
+
     </div>
   );
 };

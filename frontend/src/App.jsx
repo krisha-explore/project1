@@ -16,6 +16,9 @@ import ResultPage from './pages/AptitudeModule/ResultPage'
 import ProtectedRoute from './components/ProtectedRoute'
 import ProgrammingSection from './pages/ProgrammingSection'
 import HrRound from './pages/HrRound'
+import { Toaster } from "react-hot-toast";
+import About from "./pages/About"
+
 
 
 
@@ -24,9 +27,11 @@ function App() {
     <>
       <AuthProvider>
         <BrowserRouter>
+   
           <Navbar/>
           <Routes>
             <Route path="/" element={<Home/>}/>
+            <Route path="/about" element={<About/>}/>
             <Route path="/signup" element={<Signup/>}/>
             <Route path="/login" element={<Login/>}/>
             <Route path="/logout" element={<Logout/>}/>
@@ -58,6 +63,7 @@ function App() {
             <Route path="*" element={<Error/>}/>
           </Routes>
         </BrowserRouter>
+        <Toaster position="top-center" reverseOrder={false} />
       </AuthProvider>
     </>
   )

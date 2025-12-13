@@ -171,21 +171,25 @@ export const AuthProvider = ({ children }) => {
     const [token, setToken] = useState(localStorage.getItem("token"));
     const [user, setUser] = useState("");
     const [isLoading, setIsLoading] = useState(true);
+    const [isLoggedIn, setIsLoggedIn] = useState(!!token);
+
     
     const authorizationToken = `Bearer ${token}`;
     
     const storetokenInLs = (serverToken) => {
         localStorage.setItem(`token`, serverToken);
         setToken(serverToken);
+         setIsLoggedIn(true);   // ⭐ add this
         userAuthentication(); // ✅ Fetch user data immediately after login
     }
     
-    let isLoggedIn = !!token; // Fixed: consistent naming
+    // let isLoggedIn = !!token; // Fixed: consistent naming
     console.log("isLoggedIn:", isLoggedIn);
     
     const LogOutUser = () => {
         setToken("");
         setUser("");
+        setIsLoggedIn(false);
         return localStorage.removeItem('token');
     }
 
